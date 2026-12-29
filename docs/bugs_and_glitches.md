@@ -52,8 +52,18 @@ While in this state, walking down writes 01, up 02, left 03, and right 04.
 This bug is generally known as "Pikawalk."
 A typical use for this would be to force the in game time to 255:59.
 
-**Fix:** TBD in [engine/pikachu/pikachu_follow.asm#1165](/engine/pikachu/pikachu_follow.asm#1165)
+**Fix:** Update [engine/pikachu/pikachu_follow.asm](/engine/pikachu/pikachu_follow.asm) to check if following is disabled before queuing up movements.
 
+```diff
+ CheckIfPikachuCanFollow:
+    ld a, [wPikachuOverworldStateFlags]
++   bit 1, a
++   jr nz, .cannot_follow
++   ld a, [wPikachuOverworldStateFlags]
+    bit 5, a
+    jr nz, .cannot_follow
+    ld a, [wPikachuOverworldStateFlags]
+```
 
 ## Unexpected Counter damage
 
