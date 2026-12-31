@@ -6,7 +6,7 @@ on:
   pull_request:
 
 env:
-  rgbds_version: v1.0.4
+  rgbds_version: v1.0.5
 
 jobs:
   build:
@@ -44,13 +44,6 @@ jobs:
         run: |
           make -j$(nproc)
           .github/checkdiff.sh
-
-      - name: Discord webhook
-        if: ${{ github.event_name == 'push' && github.repository_owner == 'pret' }}
-        env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-        run: |
-          .github/webhook.sh
 
       - name: Checkout symbols
         if: ${{ github.repository_owner == 'pret' && github.event_name == 'push' }}
